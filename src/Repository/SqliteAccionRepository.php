@@ -30,7 +30,7 @@ final class SqliteAccionRepository implements AccionRepositoryInterface
     public function listIds(): array
     {
         $rows = $this->pdo->query(
-            'SELECT origen, codigo FROM local_sepe_action ORDER BY timecreated, origen, codigo'
+            'SELECT origen, codigo FROM local_sepe_action ORDER BY id'
         )->fetchAll();
         $ids = [];
         foreach ($rows as $row) {

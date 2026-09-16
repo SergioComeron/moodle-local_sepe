@@ -7,7 +7,8 @@ namespace Sepe\Domain;
 final class Center
 {
     public const ORIGEN_LENGTH = 2;
-    public const CODIGO_LENGTH = 16;
+    /** XSD: maxLength 16 (no longitud fija). */
+    public const CODIGO_MAX_LENGTH = 16;
 
     public function __construct(
         public readonly string $origen,
@@ -57,12 +58,15 @@ final class Center
     }
 
     /**
-     * Completo según longitudes XSD (origen = 2, codigo_centro = 16) y campos obligatorios.
+     * Completo según XSD: origen length=2, codigo maxLength=16, campos obligatorios no vacíos.
      */
     public function isComplete(): bool
     {
+        $codigoLen = mb_strlen($this->codigo, 'UTF-8');
+
         return mb_strlen($this->origen, 'UTF-8') === self::ORIGEN_LENGTH
-            && mb_strlen($this->codigo, 'UTF-8') === self::CODIGO_LENGTH
+            && $codigoLen >= 1
+            && $codigoLen <= self::CODIGO_MAX_LENGTH
             && $this->nombre !== ''
             && $this->urlPlataforma !== ''
             && $this->urlSeguimiento !== ''

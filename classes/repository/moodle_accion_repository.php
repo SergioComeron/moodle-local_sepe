@@ -42,7 +42,7 @@ final class moodle_accion_repository implements AccionRepositoryInterface {
 
     public function listIds(): array {
         global $DB;
-        $rows = $DB->get_records('local_sepe_action', null, 'timecreated ASC, origen ASC, codigo ASC', 'id, origen, codigo');
+        $rows = $DB->get_records('local_sepe_action', null, 'id ASC', 'id, origen, codigo');
         $ids = [];
         foreach ($rows as $row) {
             $ids[] = new ActionId((string) $row->origen, (string) $row->codigo);
