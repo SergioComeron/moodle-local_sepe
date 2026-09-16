@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/sepe/db" VERSION="20260915" COMMENT="XMLDB file for Moodle local/sepe"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_sepe_action" COMMENT="Acciones formativas SEPE (Anexo V)">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="origen" TYPE="char" LENGTH="2" NOTNULL="true"/>
+        <FIELD NAME="codigo" TYPE="char" LENGTH="30" NOTNULL="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="situation" TYPE="char" LENGTH="2" NOTNULL="true" DEFAULT="00"/>
+        <FIELD NAME="specialtyorigin" TYPE="char" LENGTH="2" NOTNULL="true" DEFAULT="00"/>
+        <FIELD NAME="professionalarea" TYPE="char" LENGTH="4" NOTNULL="true" DEFAULT="0000"/>
+        <FIELD NAME="specialtycode" TYPE="char" LENGTH="14" NOTNULL="true" DEFAULT="00000000000000"/>
+        <FIELD NAME="duration" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="startdate" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="01/01/1970"/>
+        <FIELD NAME="enddate" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="01/01/1970"/>
+        <FIELD NAME="fullitinerary" TYPE="char" LENGTH="2" NOTNULL="true" DEFAULT="NO"/>
+        <FIELD NAME="financingtype" TYPE="char" LENGTH="2" NOTNULL="true" DEFAULT="00"/>
+        <FIELD NAME="attendees" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="250" NOTNULL="true" DEFAULT="-"/>
+        <FIELD NAME="generalinfo" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="schedule" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="requirements" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="contact" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="payload" TYPE="text" NOTNULL="true"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="origen_codigo" TYPE="unique" FIELDS="origen, codigo"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="courseid" UNIQUE="false" FIELDS="courseid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_sepe_user" COMMENT="Datos documentales SEPE que Moodle no tiene">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="documenttype" TYPE="char" LENGTH="1" NOTNULL="true" DEFAULT="D"/>
+        <FIELD NAME="documentnumber" TYPE="char" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="documentletter" TYPE="char" LENGTH="1" NOTNULL="true"/>
+        <FIELD NAME="keycompetences" TYPE="char" LENGTH="2" NOTNULL="true" DEFAULT="00"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="userid" TYPE="unique" FIELDS="userid"/>
+      </KEYS>
+    </TABLE>
+  </TABLES>
+</XMLDB>

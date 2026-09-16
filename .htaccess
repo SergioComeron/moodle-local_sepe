@@ -1,0 +1,9 @@
+# Deny public download of plugin source/docs (SOAP endpoint and WSDL stay reachable).
+<IfModule mod_authz_core.c>
+  <FilesMatch "(?i)\.(md|markdown|txt|dist|example|env|ini|yml|yaml|json|lock|xml|sql|log)$">
+    Require all denied
+  </FilesMatch>
+  <FilesMatch "(?i)^\.(env|gitignore)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
