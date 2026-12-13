@@ -74,6 +74,6 @@ $string['documentletter'] = 'NIF letter';
 $string['keycompetences'] = 'Key competences indicator';
 $string['nousers'] = 'No mapped participants yet.';
 $string['edituser'] = 'SEPE document for {$a}';
-$string['disclaimer'] = 'This plugin does not accredit the centre, does not replace IAE registration, and is not SEPE homologation.';
+$string['disclaimer'] = 'Not an official SEPE plugin: it does not accredit or register the centre and does not replace IAE registration. Accreditation and regulatory compliance remain the centre\'s responsibility.';
 $string['endpointready'] = 'SOAP endpoint';
 $string['wsdlready'] = 'Served WSDL';

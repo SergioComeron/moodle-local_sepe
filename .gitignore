@@ -1,10 +1,31 @@
+# Local secrets. .env.example is the tracked placeholder.
 .env
-/data/*.sqlite
-/data/*.sqlite-journal
-/data/*.sqlite-wal
-/data/*.sqlite-shm
+.env.*
+!.env.example
+
+# Demo database, dumps and uploads
+/data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+/uploads/
+
+# Dependencies and editor state
 /vendor/
 /.idea/
 /.vscode/
+.DS_Store
+
+# Logs and test caches
 *.log
-/uploads/
+.phpunit.result.cache
+.phpunit.cache/
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519

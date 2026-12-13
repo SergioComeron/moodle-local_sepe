@@ -74,6 +74,6 @@ $string['documentletter'] = 'Letra del NIF';
 $string['keycompetences'] = 'Indicador de competencias clave';
 $string['nousers'] = 'Aún no hay participantes mapeados.';
 $string['edituser'] = 'Documento SEPE de {$a}';
-$string['disclaimer'] = 'Este plugin no acredita el centro, no sustituye el IAE y no es una homologación del SEPE.';
+$string['disclaimer'] = 'No es un plugin oficial del SEPE: no acredita ni inscribe el centro y no sustituye el IAE. La acreditación y el cumplimiento normativo siguen siendo responsabilidad del centro.';
 $string['endpointready'] = 'Endpoint SOAP';
 $string['wsdlready'] = 'WSDL servido';

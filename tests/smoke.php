@@ -136,7 +136,7 @@ $idAccionBody = <<<XML
 </impl:obtenerAccion>
 XML;
 
-$badCenterBody = <<<XML
+$shortCenterBody = <<<XML
 <impl:crearCentro xmlns:impl="http://impl.ws.application.proveedorcentro.meyss.spee.es" xmlns:entsal="http://entsal.bean.domain.common.proveedorcentro.meyss.spee.es">
   <entsal:DATOS_IDENTIFICATIVOS>
     <ID_CENTRO>
@@ -152,7 +152,23 @@ $badCenterBody = <<<XML
 </impl:crearCentro>
 XML;
 
-$badAccionBody = <<<XML
+$overlongCenterBody = <<<XML
+<impl:crearCentro xmlns:impl="http://impl.ws.application.proveedorcentro.meyss.spee.es" xmlns:entsal="http://entsal.bean.domain.common.proveedorcentro.meyss.spee.es">
+  <entsal:DATOS_IDENTIFICATIVOS>
+    <ID_CENTRO>
+      <ORIGEN_CENTRO>20</ORIGEN_CENTRO>
+      <CODIGO_CENTRO>12345678901234567</CODIGO_CENTRO>
+    </ID_CENTRO>
+    <NOMBRE_CENTRO>Centro largo</NOMBRE_CENTRO>
+    <URL_PLATAFORMA>https://moodle.example.local</URL_PLATAFORMA>
+    <URL_SEGUIMIENTO>https://moodle.example.local/sepe/soap</URL_SEGUIMIENTO>
+    <TELEFONO>600000000</TELEFONO>
+    <EMAIL>centro@example.local</EMAIL>
+  </entsal:DATOS_IDENTIFICATIVOS>
+</impl:crearCentro>
+XML;
+
+$shortAccionBody = <<<XML
 <impl:crearAccion xmlns:impl="http://impl.ws.application.proveedorcentro.meyss.spee.es" xmlns:entsal="http://entsal.bean.domain.common.proveedorcentro.meyss.spee.es">
   <entsal:ACCION_FORMATIVA>
     <ID_ACCION>
@@ -162,6 +178,21 @@ $badAccionBody = <<<XML
     <SITUACION>10</SITUACION>
     <DESCRIPCION_ACCION>
       <DENOMINACION_ACCION>Truncada</DENOMINACION_ACCION>
+    </DESCRIPCION_ACCION>
+  </entsal:ACCION_FORMATIVA>
+</impl:crearAccion>
+XML;
+
+$overlongAccionBody = <<<XML
+<impl:crearAccion xmlns:impl="http://impl.ws.application.proveedorcentro.meyss.spee.es" xmlns:entsal="http://entsal.bean.domain.common.proveedorcentro.meyss.spee.es">
+  <entsal:ACCION_FORMATIVA>
+    <ID_ACCION>
+      <ORIGEN_ACCION>20</ORIGEN_ACCION>
+      <CODIGO_ACCION>1234567890123456789012345678901</CODIGO_ACCION>
+    </ID_ACCION>
+    <SITUACION>10</SITUACION>
+    <DESCRIPCION_ACCION>
+      <DENOMINACION_ACCION>Demasiado larga</DENOMINACION_ACCION>
     </DESCRIPCION_ACCION>
   </entsal:ACCION_FORMATIVA>
 </impl:crearAccion>
@@ -230,8 +261,18 @@ $cases = [
         'extra' => ['DATOS_IDENTIFICATIVOS'],
     ],
     [
-        'name' => 'crearCentro: CODIGO_CENTRO truncado → código 2',
-        'body' => $badCenterBody,
+        'name' => 'crearCentro: CODIGO_CENTRO dentro de maxLength 16 → código 0',
+        'body' => $shortCenterBody,
+        'user' => $username,
+        'pass' => $password,
+        'expectFault' => false,
+        'responseLocal' => 'RESPUESTA_DATOS_CENTRO',
+        'expectCodigo' => 0,
+        'extra' => ['CODIGO_CENTRO', '123'],
+    ],
+    [
+        'name' => 'crearCentro: CODIGO_CENTRO sobre maxLength 16 → código 2',
+        'body' => $overlongCenterBody,
         'user' => $username,
         'pass' => $password,
         'expectFault' => false,
@@ -260,8 +301,18 @@ $cases = [
         'extra' => ['CODIGO_RETORNO'],
     ],
     [
-        'name' => 'crearAccion: CODIGO_ACCION truncado → código 2',
-        'body' => $badAccionBody,
+        'name' => 'crearAccion: CODIGO_ACCION dentro de maxLength 30 → código 0',
+        'body' => $shortAccionBody,
+        'user' => $username,
+        'pass' => $password,
+        'expectFault' => false,
+        'responseLocal' => 'RESPUESTA_OBT_ACCION',
+        'expectCodigo' => 0,
+        'extra' => ['CODIGO_ACCION', 'SHORT'],
+    ],
+    [
+        'name' => 'crearAccion: CODIGO_ACCION sobre maxLength 30 → código 2',
+        'body' => $overlongAccionBody,
         'user' => $username,
         'pass' => $password,
         'expectFault' => false,
