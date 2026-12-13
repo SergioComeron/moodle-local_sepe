@@ -112,7 +112,7 @@ final class Application
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ProveedorCentroTFWS — esqueleto SEPE</title>
+  <title>ProveedorCentroTFWS — local_sepe</title>
   <style>
     :root { color-scheme: light dark; }
     body { font-family: Georgia, "Times New Roman", serif; margin: 0; line-height: 1.5; }
@@ -135,7 +135,13 @@ final class Application
     <h1>Servicio SOAP de seguimiento SEPE</h1>
     <p class="lede">Plugin Moodle <code>local_sepe</code>: conector SOAP <code>ProveedorCentroTFWS</code> (Orden TMS/369/2019, Anexo V). El SEPE llama a este endpoint; no es un cliente hacia sepe.es.</p>
     <aside>
-      <strong>No es una homologación.</strong> Este conector no acredita el centro, no sustituye el IAE ni el alta en el registro de centros, y no ha sido validado por el SEPE.
+      <strong>No es un plugin oficial del SEPE ni una acreditación.</strong>
+      Implementa el contrato técnico de la Orden TMS/369/2019 (<code>ProveedorCentroTFWS</code>)
+      y supera el kit <code>ProvCentTFVal</code> en entornos de prueba.
+      La inscripción, la acreditación y el cumplimiento normativo siguen siendo responsabilidad del centro.
+      Se distribuye bajo GPL v3, tal cual y sin garantía.
+      <a href="https://sergiocomeron.com/sepe/docs/">Documentación</a>
+      · <a href="https://sergiocomeron.com/sepe/">Información</a>
     </aside>
     <p>Endpoint SOAP 1.1 (document/literal): <code>{$address}</code></p>
     <p>WSDL servido (con <code>soap:address</code> reescrito): <a href="{$wsdlUrl}">{$wsdlUrl}</a></p>

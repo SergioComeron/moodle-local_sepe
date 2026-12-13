@@ -17,7 +17,7 @@
   <NUMERO_ASISTENTES>12</NUMERO_ASISTENTES>
   <DESCRIPCION_ACCION>
     <DENOMINACION_ACCION>Curso stub de ofimatica</DENOMINACION_ACCION>
-    <INFORMACION_GENERAL>Accion formativa de ejemplo para el esqueleto SOAP.</INFORMACION_GENERAL>
+    <INFORMACION_GENERAL>Accion formativa de ejemplo para el contrato SOAP.</INFORMACION_GENERAL>
     <HORARIOS>Lunes a viernes, 10:00-14:00</HORARIOS>
     <REQUISITOS>Competencias digitales basicas</REQUISITOS>
     <CONTACTO_ACCION>tutor@example.local</CONTACTO_ACCION>

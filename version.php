@@ -17,7 +17,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_sepe';
-$plugin->version = 2026091500;
+$plugin->version = 2026121300;
 $plugin->requires = 2022041900; // Moodle 4.0.
-$plugin->maturity = MATURITY_BETA;
-$plugin->release = '1.0.0-beta';
+$plugin->maturity = MATURITY_STABLE;
+$plugin->release = '1.0.0';
