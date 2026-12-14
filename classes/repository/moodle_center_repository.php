@@ -5,18 +5,35 @@
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace local_sepe\repository;
 
-defined('MOODLE_INTERNAL') || die();
+defined('MOODLE_INTERNAL') || die(); // phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalNotNeeded
 
 use Sepe\Domain\Center;
 use Sepe\Repository\CenterRepositoryInterface;
 
 /**
  * Centro SEPE almacenado en config del plugin.
+ *
+ * @package   local_sepe
+ * @copyright 2026
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class moodle_center_repository implements CenterRepositoryInterface {
+    /**
+     * Read the centre stored in plugin config.
+     *
+     * @return Center|null
+     */
     public function find(): ?Center {
         global $CFG;
         $www = !empty($CFG->wwwroot) ? rtrim($CFG->wwwroot, '/') : '';
@@ -33,6 +50,11 @@ final class moodle_center_repository implements CenterRepositoryInterface {
         );
     }
 
+    /**
+     * Store the centre in plugin config.
+     *
+     * @param Center $center Centre payload.
+     */
     public function save(Center $center): void {
         set_config('origen_centro', $center->origen, 'local_sepe');
         set_config('codigo_centro', $center->codigo, 'local_sepe');

@@ -5,6 +5,14 @@
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Privacy API for local_sepe.
@@ -16,7 +24,7 @@
 
 namespace local_sepe\privacy;
 
-defined('MOODLE_INTERNAL') || die();
+defined('MOODLE_INTERNAL') || die(); // phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalNotNeeded
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
@@ -30,11 +38,12 @@ use core_privacy\local\request\writer;
  */
 class provider implements
     \core_privacy\local\metadata\provider,
-    \core_privacy\local\request\plugin\provider,
-    \core_privacy\local\request\core_userlist_provider {
-
+    \core_privacy\local\request\core_userlist_provider,
+    \core_privacy\local\request\plugin\provider {
     /**
-     * @param collection $collection
+     * Describe the user data stored by the plugin.
+     *
+     * @param collection $collection Privacy metadata collection.
      * @return collection
      */
     public static function get_metadata(collection $collection): collection {
@@ -49,7 +58,9 @@ class provider implements
     }
 
     /**
-     * @param int $userid
+     * List contexts that hold data for one user.
+     *
+     * @param int $userid Moodle user id.
      * @return contextlist
      */
     public static function get_contexts_for_userid(int $userid): contextlist {
@@ -62,7 +73,9 @@ class provider implements
     }
 
     /**
-     * @param userlist $userlist
+     * List users who have data in the context.
+     *
+     * @param userlist $userlist User list for one context.
      */
     public static function get_users_in_context(userlist $userlist): void {
         if ($userlist->get_context()->contextlevel != CONTEXT_SYSTEM) {
@@ -72,7 +85,9 @@ class provider implements
     }
 
     /**
-     * @param approved_contextlist $contextlist
+     * Export one user's SEPE document fields.
+     *
+     * @param approved_contextlist $contextlist Approved contexts for the user.
      */
     public static function export_user_data(approved_contextlist $contextlist): void {
         global $DB;
@@ -93,7 +108,9 @@ class provider implements
     }
 
     /**
-     * @param \context $context
+     * Delete every user's data in the context.
+     *
+     * @param \context $context Context being purged.
      */
     public static function delete_data_for_all_users_in_context(\context $context): void {
         global $DB;
@@ -103,7 +120,9 @@ class provider implements
     }
 
     /**
-     * @param approved_contextlist $contextlist
+     * Delete one user's document row.
+     *
+     * @param approved_contextlist $contextlist Approved contexts for the user.
      */
     public static function delete_data_for_user(approved_contextlist $contextlist): void {
         global $DB;
@@ -111,7 +130,9 @@ class provider implements
     }
 
     /**
-     * @param approved_userlist $userlist
+     * Delete document rows for the listed users.
+     *
+     * @param approved_userlist $userlist Users approved for deletion.
      */
     public static function delete_data_for_users(approved_userlist $userlist): void {
         global $DB;

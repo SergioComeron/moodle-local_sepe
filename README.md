@@ -25,7 +25,9 @@ This is **not an official SEPE plugin** and it **does not accredit or register t
 
 Docs: <https://sergiocomeron.com/sepe/docs/> · Info: <https://sergiocomeron.com/sepe/>
 
-## Instalación en Moodle 4.x
+## Instalación en Moodle 4.5–5.3
+
+El plugin declara soporte desde Moodle 4.5 hasta 5.3 (`$plugin->requires = 2024100700`, `$plugin->supported = [405, 503]`). Supported releases are Moodle 4.5 through 5.3.
 
 1. Copia **todo este repositorio** a `moodle/local/sepe/` (el `version.php` tiene que quedar en esa ruta).
 2. Administración del sitio → Notificaciones, y deja que Moodle instale `local_sepe` (crea `local_sepe_action` y `local_sepe_user`).
