@@ -5,6 +5,14 @@
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Listado de acciones formativas SEPE.
@@ -61,10 +69,16 @@ $records = $DB->get_records_sql($sql, $params);
 echo $OUTPUT->header();
 echo $OUTPUT->notification(get_string('disclaimer', 'local_sepe'), 'warning');
 echo html_writer::div(
-    html_writer::link(new moodle_url('/local/sepe/action_edit.php'), get_string('addaction', 'local_sepe'),
-        ['class' => 'btn btn-primary']) . ' ' .
-    html_writer::link(new moodle_url('/local/sepe/users.php'), get_string('manageusers', 'local_sepe'),
-        ['class' => 'btn btn-secondary'])
+    html_writer::link(
+        new moodle_url('/local/sepe/action_edit.php'),
+        get_string('addaction', 'local_sepe'),
+        ['class' => 'btn btn-primary']
+    ) . ' ' .
+    html_writer::link(
+        new moodle_url('/local/sepe/users.php'),
+        get_string('manageusers', 'local_sepe'),
+        ['class' => 'btn btn-secondary']
+    )
 );
 
 if (!$records) {

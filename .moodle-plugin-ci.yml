@@ -1,0 +1,11 @@
+# The standalone SOAP engine is plain PHP (namespaces, SQLite, PHP's built-in
+# server). It is not Moodle API code, so moodle-plugin-ci must not lint it.
+# tests/smoke.php is that engine's smoke test, not a PHPUnit test.
+filter:
+  notPaths:
+    - '/^src(\/|$)/'
+    - '/^public(\/|$)/'
+    - '/^bin(\/|$)/'
+    - '/^wsdl(\/|$)/'
+    - '/^tests\/fixtures(\/|$)/'
+    - '/^tests\/smoke\.php$/'
