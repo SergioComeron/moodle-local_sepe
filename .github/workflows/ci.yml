@@ -33,6 +33,8 @@ jobs:
         options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval 10s --health-timeout 5s --health-retries 3
 
     strategy:
+      # One red cell must not cancel the others. The previous 4.0 PostgreSQL
+      # job died in Setup PHP after the job timeout, not because of fail-fast.
       fail-fast: false
       matrix:
         # version.php requires 2022041900 (Moodle 4.0) and sets no supported range,

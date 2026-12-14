@@ -20,7 +20,6 @@
  * @package   local_sepe
  * @copyright 2026
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers    \local_sepe\privacy\provider
  */
 
 namespace local_sepe\privacy;
@@ -31,6 +30,7 @@ namespace local_sepe\privacy;
  * @package   local_sepe
  * @copyright 2026
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers    \local_sepe\privacy\provider
  */
 final class provider_test extends \core_privacy\tests\provider_testcase {
     /**
