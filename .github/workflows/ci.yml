@@ -33,37 +33,64 @@ jobs:
         options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval 10s --health-timeout 5s --health-retries 3
 
     strategy:
-      # One red cell must not cancel the others. The previous 4.0 PostgreSQL
-      # job died in Setup PHP after the job timeout, not because of fail-fast.
+      # One red cell must not cancel the others.
       fail-fast: false
       matrix:
-        # version.php requires 2022041900 (Moodle 4.0) and sets no supported range,
-        # so the matrix is the lowest and highest stable branches.
-        # Moodle 4.0 allows PHP 7.4 and 8.0 and rejects 8.1. This plugin uses PHP 8
-        # syntax, so 4.0 is tested on PHP 8.0 only. Databases meet the 4.0 minimum
-        # (PostgreSQL 10, MariaDB 10.2.29) without using the 5.3-only servers.
-        # Moodle 5.3 requires PHP >= 8.3, PostgreSQL >= 17 and MariaDB >= 11.4.
-        # Core CI pairs the lowest PHP with one database and the highest PHP with
-        # the other; both databases and both PHP versions are still covered.
+        # $plugin->supported is Moodle 4.5 through 5.3. Each stable branch is
+        # tested on its lowest and highest official PHP. PostgreSQL and MariaDB
+        # both run on every branch, paired with opposite ends of that PHP range.
+        # Database images meet that branch's minimum (4.5: Postgres 13 / MariaDB
+        # 10.6.7; 5.0: Postgres 14 / MariaDB 10.11; 5.1: Postgres 15; 5.2:
+        # Postgres 16; 5.3: Postgres 17 / MariaDB 11.4).
         include:
-          - moodle-branch: MOODLE_400_STABLE
-            php: "8.0"
+          - moodle-branch: MOODLE_405_STABLE
+            php: "8.1"
             database: pgsql
             postgres: postgres:13
             mariadb: mariadb:10.11
-          - moodle-branch: MOODLE_400_STABLE
-            php: "8.0"
+          - moodle-branch: MOODLE_405_STABLE
+            php: "8.3"
             database: mariadb
             postgres: postgres:13
             mariadb: mariadb:10.11
-          - moodle-branch: MOODLE_503_STABLE
+          - moodle-branch: MOODLE_500_STABLE
+            php: "8.2"
+            database: mariadb
+            postgres: postgres:14
+            mariadb: mariadb:10.11
+          - moodle-branch: MOODLE_500_STABLE
+            php: "8.4"
+            database: pgsql
+            postgres: postgres:14
+            mariadb: mariadb:10.11
+          - moodle-branch: MOODLE_501_STABLE
+            php: "8.2"
+            database: pgsql
+            postgres: postgres:15
+            mariadb: mariadb:10.11
+          - moodle-branch: MOODLE_501_STABLE
+            php: "8.4"
+            database: mariadb
+            postgres: postgres:15
+            mariadb: mariadb:10.11
+          - moodle-branch: MOODLE_502_STABLE
             php: "8.3"
             database: mariadb
+            postgres: postgres:16
+            mariadb: mariadb:10.11
+          - moodle-branch: MOODLE_502_STABLE
+            php: "8.4"
+            database: pgsql
+            postgres: postgres:16
+            mariadb: mariadb:10.11
+          - moodle-branch: MOODLE_503_STABLE
+            php: "8.3"
+            database: pgsql
             postgres: postgres:17
             mariadb: mariadb:11
           - moodle-branch: MOODLE_503_STABLE
             php: "8.4"
-            database: pgsql
+            database: mariadb
             postgres: postgres:17
             mariadb: mariadb:11
 
