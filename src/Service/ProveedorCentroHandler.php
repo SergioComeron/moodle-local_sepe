@@ -148,7 +148,7 @@ final class ProveedorCentroHandler
 
     private function obtenerListaAcciones(): string
     {
-        return $this->responses->listaAcciones(ReturnCode::Ok, 'Correcto', $this->acciones->listIds());
+        return $this->responses->listaAcciones(ReturnCode::Ok, 'Correcto', $this->acciones->list_ids());
     }
 
     private function eliminarAccion(RequestParser $request): string

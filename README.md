@@ -152,7 +152,7 @@ EOF
 
 ## Stack
 
-PHP 8.x y DOM nativo (fidelidad al WSDL: namespaces `impl` / `entsal` / `salida`, locales unqualified). En Moodle, `$DB` y `get_config`. Sin Moodle, SQLite en `data/`. No se usa NuSOAP.
+PHP 8.1–8.4, según la rama de Moodle (8.1 en 4.5, 8.3 como mínimo en 5.2 y 5.3), y DOM nativo (fidelidad al WSDL: namespaces `impl` / `entsal` / `salida`, locales unqualified). En Moodle, `$DB` y `get_config`. Sin Moodle, SQLite en `data/`. No se usa NuSOAP. Cómo ejecutar la prueba de humo, PHPUnit y la matriz de CI: [AGENTS.md](AGENTS.md).
 
 ## Estructura
 
@@ -165,7 +165,10 @@ ws/service.php                       Endpoint SOAP (Moodle o arranque local)
 wsdl/ProveedorCentroTFWS.wsdl
 actions.php action_edit.php users.php UI admin
 src/                                 Motor SOAP compartido
-bin/serve public/ tests/             Arranque local y prueba de humo
+bin/serve public/                    Arranque local sin Moodle
+tests/smoke.php                      Prueba de humo SOAP
+tests/privacy/provider_test.php      PHPUnit de la API de privacidad
+.github/workflows/ci.yml             moodle-plugin-ci, Moodle 4.5–5.3
 LICENSE                              GNU GPL v3
 ```
 
