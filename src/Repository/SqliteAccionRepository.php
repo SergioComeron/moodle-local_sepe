@@ -27,7 +27,7 @@ final class SqliteAccionRepository implements AccionRepositoryInterface
         return ActionRecord::toPayload($row);
     }
 
-    public function listIds(): array
+    public function list_ids(): array
     {
         $rows = $this->pdo->query(
             'SELECT origen, codigo FROM local_sepe_action ORDER BY id'

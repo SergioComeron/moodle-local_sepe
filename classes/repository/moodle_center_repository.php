@@ -16,6 +16,7 @@
 
 namespace local_sepe\repository;
 
+// Direct URL access must die. The sniff sees one class and no side effects.
 defined('MOODLE_INTERNAL') || die(); // phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalNotNeeded
 
 use Sepe\Domain\Center;
