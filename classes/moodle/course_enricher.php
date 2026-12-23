@@ -5,6 +5,14 @@
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace local_sepe\moodle;
 
@@ -16,11 +24,18 @@ require_once($CFG->libdir . '/gradelib.php');
 
 /**
  * Completa ACCION_FORMATIVA con matrículas, completion, notas y logs de Moodle.
+ *
+ * @package   local_sepe
+ * @copyright 2026
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class course_enricher {
     /**
-     * @param array<string, mixed> $accion
-     * @return array<string, mixed>
+     * Fill an action payload with data from a Moodle course.
+     *
+     * @param array $accion ACCION_FORMATIVA payload.
+     * @param int $courseid Moodle course id. Values below 2 are ignored.
+     * @return array
      */
     public function enrich(array $accion, int $courseid): array {
         if ($courseid <= 1 || !class_exists(\context_course::class)) {
@@ -31,8 +46,10 @@ final class course_enricher {
             return $accion;
         }
 
-        if (empty($accion['DESCRIPCION_ACCION']['DENOMINACION_ACCION']) ||
-                $accion['DESCRIPCION_ACCION']['DENOMINACION_ACCION'] === '-') {
+        if (
+            empty($accion['DESCRIPCION_ACCION']['DENOMINACION_ACCION']) ||
+                $accion['DESCRIPCION_ACCION']['DENOMINACION_ACCION'] === '-'
+        ) {
             $accion['DESCRIPCION_ACCION']['DENOMINACION_ACCION'] = format_string($course->fullname);
         }
         if (empty($accion['FECHA_INICIO']) || $accion['FECHA_INICIO'] === '01/01/1970') {
@@ -64,8 +81,11 @@ final class course_enricher {
     }
 
     /**
-     * @param array<string, mixed> $accion
-     * @return list<array<string, mixed>>
+     * Build PARTICIPANTE nodes from course enrolments.
+     *
+     * @param \stdClass $course Moodle course.
+     * @param array $accion ACCION_FORMATIVA payload.
+     * @return array
      */
     private function participants_from_course(\stdClass $course, array $accion): array {
         global $DB;
@@ -129,7 +149,11 @@ final class course_enricher {
     }
 
     /**
-     * @return array<string, int>|null
+     * Resolve a participant document from the plugin table or the user idnumber.
+     *
+     * @param int $userid Moodle user id.
+     * @param string $idnumber User idnumber, used when no plugin row exists.
+     * @return array|null
      */
     private function document_for_user(int $userid, string $idnumber): ?array {
         global $DB;
@@ -153,7 +177,10 @@ final class course_enricher {
     }
 
     /**
-     * @return array<string, mixed>
+     * Count log events into SEPE usage bands.
+     *
+     * @param int $courseid Moodle course id.
+     * @return array
      */
     private function usage_from_logs(int $courseid): array {
         global $DB;
@@ -161,11 +188,17 @@ final class course_enricher {
             return [];
         }
         $sql = "SELECT
-                    SUM(CASE WHEN CAST(strftime('%H', datetime(timecreated, 'unixepoch')) AS INTEGER) < 14 THEN 1 ELSE 0 END) AS manana,
-                    SUM(CASE WHEN CAST(strftime('%H', datetime(timecreated, 'unixepoch')) AS INTEGER) >= 14
-                              AND CAST(strftime('%H', datetime(timecreated, 'unixepoch')) AS INTEGER) < 21 THEN 1 ELSE 0 END) AS tarde,
-                    SUM(CASE WHEN CAST(strftime('%H', datetime(timecreated, 'unixepoch')) AS INTEGER) >= 21
-                              OR CAST(strftime('%H', datetime(timecreated, 'unixepoch')) AS INTEGER) < 6 THEN 1 ELSE 0 END) AS noche,
+                    SUM(CASE
+                        WHEN CAST(strftime('%H', datetime(timecreated, 'unixepoch')) AS INTEGER) < 14
+                        THEN 1 ELSE 0 END) AS manana,
+                    SUM(CASE
+                        WHEN CAST(strftime('%H', datetime(timecreated, 'unixepoch')) AS INTEGER) >= 14
+                         AND CAST(strftime('%H', datetime(timecreated, 'unixepoch')) AS INTEGER) < 21
+                        THEN 1 ELSE 0 END) AS tarde,
+                    SUM(CASE
+                        WHEN CAST(strftime('%H', datetime(timecreated, 'unixepoch')) AS INTEGER) >= 21
+                          OR CAST(strftime('%H', datetime(timecreated, 'unixepoch')) AS INTEGER) < 6
+                        THEN 1 ELSE 0 END) AS noche,
                     COUNT(*) AS total,
                     COUNT(DISTINCT userid) AS users
                 FROM {logstore_standard_log}
@@ -173,7 +206,7 @@ final class course_enricher {
         try {
             $row = $DB->get_record_sql($sql, ['courseid' => $courseid]);
         } catch (\Throwable $e) {
-            // strftime es SQLite; en MySQL/Postgres caemos a un recuento simple.
+            // Strftime is SQLite-only. MySQL and Postgres use a plain event count.
             $row = $DB->get_record_sql(
                 "SELECT COUNT(*) AS total, COUNT(DISTINCT userid) AS users
                    FROM {logstore_standard_log}
@@ -220,6 +253,12 @@ final class course_enricher {
         ];
     }
 
+    /**
+     * Format a Unix timestamp as a SEPE date.
+     *
+     * @param int $timestamp Unix timestamp.
+     * @return string Date as dd/mm/yyyy.
+     */
     public static function format_sepe_date(int $timestamp): string {
         if ($timestamp <= 0) {
             return '01/01/1970';
