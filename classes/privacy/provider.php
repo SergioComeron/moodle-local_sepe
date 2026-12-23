@@ -24,7 +24,7 @@
 
 namespace local_sepe\privacy;
 
-// Direct URL access must die. The sniff sees one class and no side effects.
+// Direct URL access must die. The sniff sees one class and no side effects. Revisar: 2027-06-30
 defined('MOODLE_INTERNAL') || die(); // phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalNotNeeded
 
 use core_privacy\local\metadata\collection;

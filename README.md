@@ -152,7 +152,7 @@ EOF
 
 ## Stack
 
-PHP 8.1–8.4, según la rama de Moodle (8.1 en 4.5, 8.3 como mínimo en 5.2 y 5.3), y DOM nativo (fidelidad al WSDL: namespaces `impl` / `entsal` / `salida`, locales unqualified). En Moodle, `$DB` y `get_config`. Sin Moodle, SQLite en `data/`. No se usa NuSOAP. Cómo ejecutar la prueba de humo, PHPUnit y la matriz de CI: [AGENTS.md](AGENTS.md).
+PHP 8.1–8.4, según la rama de Moodle (8.1 en 4.5, 8.3 como mínimo en 5.2 y 5.3), y DOM nativo (fidelidad al WSDL: namespaces `impl` / `entsal` / `salida`, locales unqualified). En Moodle, `$DB` y `get_config`. Sin Moodle, SQLite en `data/`. No se usa NuSOAP. Cómo ejecutar la prueba de humo, PHPUnit y la matriz de CI: [AGENTS.md](AGENTS.md). Producto, diseño, seguridad y el procedimiento de verificación están en `docs/`.
 
 ## Estructura
 

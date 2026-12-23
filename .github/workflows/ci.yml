@@ -196,3 +196,27 @@ jobs:
 
       - name: Run smoke test
         run: php tests/smoke.php
+
+  phpstan:
+    name: PHPStan standalone engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+
+      - name: PHPStan level 1 on src
+        run: |
+          mkdir -p /tmp/phpstan-ci
+          composer require --working-dir=/tmp/phpstan-ci --no-interaction phpstan/phpstan:^2.1
+          /tmp/phpstan-ci/vendor/bin/phpstan analyse --level=1 --no-progress --memory-limit=512M src
+
