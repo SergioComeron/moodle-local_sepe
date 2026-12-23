@@ -23,7 +23,7 @@
  */
 
 // Dual entry point: Moodle when config.php exists, otherwise the standalone engine.
-// A top-level MOODLE_INTERNAL guard would stop the standalone path before config.php loads.
+// A top-level MOODLE_INTERNAL die() would stop the standalone path before config.php loads. Revisar: 2027-06-30.
 // phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 $moodleroot = dirname(__DIR__, 3);
 if (is_file($moodleroot . '/config.php') && is_file($moodleroot . '/lib/moodlelib.php')) {

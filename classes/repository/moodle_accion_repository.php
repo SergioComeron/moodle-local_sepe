@@ -16,6 +16,7 @@
 
 namespace local_sepe\repository;
 
+// Direct URL access must die. The sniff sees one class and no side effects. Revisar: 2027-06-30.
 defined('MOODLE_INTERNAL') || die(); // phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalNotNeeded
 
 use local_sepe\moodle\course_enricher;
@@ -65,11 +66,9 @@ final class moodle_accion_repository implements AccionRepositoryInterface {
     /**
      * List action ids in creation order.
      *
-     * The name matches AccionRepositoryInterface in the standalone engine.
-     *
      * @return ActionId[]
      */
-    public function listIds(): array { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
+    public function list_ids(): array {
         global $DB;
         $rows = $DB->get_records('local_sepe_action', null, 'id ASC', 'id, origen, codigo');
         $ids = [];

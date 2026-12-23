@@ -25,7 +25,7 @@ interface AccionRepositoryInterface
     /**
      * @return list<ActionId>
      */
-    public function listIds(): array;
+    public function list_ids(): array;
 
     /**
      * @param array<string, mixed> $accionFormativa
