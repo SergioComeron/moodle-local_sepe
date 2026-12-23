@@ -44,12 +44,13 @@ La CI no incluye el kit. El humo y PHPUnit no lo sustituyen.
 
 ## 4. Tiempos de CI
 
-Baseline del run verde `49499790881` (15 de diciembre de 2026, commit `a3b519b`):
+Baseline del run verde `51428802210` (23 de diciembre de 2026, commit `b7b20ec`):
 
 | Job | Duración |
 | --- | --- |
-| Humo | 12 s |
-| Jobs Moodle | 97–143 s |
-| El más lento | 143 s (`MOODLE_502_STABLE` / PHP 8.4 / pgsql) |
+| Humo | 9 s |
+| PHPStan nivel 1 sobre `src/` | 16 s |
+| Jobs Moodle | 91–152 s |
+| El más lento | 152 s (`MOODLE_503_STABLE` / PHP 8.3 / pgsql) |
 
-Umbral de alerta: un job de Moodle por encima de 300 s, o el humo por encima de 60 s. Eso es algo más del doble del job más lento de esta baseline. Si se supera, se mira el log antes de dar el cambio por bueno. No se baja el listón de phpcs ni de PHPUnit para recuperar tiempo.
+Umbral de alerta: un job de Moodle por encima de 300 s, o el humo o PHPStan por encima de 60 s. Eso es algo más del doble del job más lento de esta baseline. Si se supera, se mira el log antes de dar el cambio por bueno. No se baja el listón de phpcs, PHPUnit ni PHPStan para recuperar tiempo.

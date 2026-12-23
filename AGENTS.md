@@ -66,7 +66,7 @@ PHPStan nivel 1 sobre `src/` pasa limpio y está en la CI. No se analiza `classe
 | `MOODLE_502_STABLE` | 8.3 + MariaDB 10.11 | 8.4 + Postgres 16 |
 | `MOODLE_503_STABLE` | 8.3 + Postgres 17 | 8.4 + MariaDB 11 |
 
-Hay un job aparte: `php tests/smoke.php` con PHP 8.3.
+Hay dos jobs aparte, ambos con PHP 8.3: `php tests/smoke.php` y PHPStan nivel 1 sobre `src/`.
 
 ## Prueba visible
 
@@ -82,7 +82,7 @@ En un PR, la sección **Prueba** tiene que enseñar algo que se pueda abrir:
 - Cero excepciones indefinidas: cada `phpcs:ignore` o `phpcs:disable` lleva el motivo y una fecha `Revisar:`.
 - Antes de pedir el merge, revisión en frío del diff, ordenada por severidad. Si el cambio toca la interfaz, la prueba incluye una captura.
 - El pull request se sigue hasta que la CI está verde. No se pide merge con checks en rojo.
-- Los tiempos de CI se comparan con la baseline de `docs/VERIFY.md`. Un job de Moodle por encima de 300 s, o el humo por encima de 60 s, es una alerta.
+- Los tiempos de CI se comparan con la baseline de `docs/VERIFY.md`. Un job de Moodle por encima de 300 s, o el humo o PHPStan por encima de 60 s, es una alerta.
 - Un cambio grande lleva un resumen visual o un diagrama de la decisión.
 - El repositorio es de Sergio. Un bot no se apropia del remoto ni cambia ajustes. El merge exige el OK de Sergio.
 
